@@ -139,12 +139,30 @@ function HeroVideo() {
   }, [])
 
   // `name` and `still` swap the <video> element, so the new one is brought to the same state.
+  // iOS Safari autoplays only a muted video, and React sets `muted` as a property but never writes the
+  // attribute, so it is set both ways. Low Power Mode still blocks autoplay; `playing` then stays false and
+  // the button shows play, which works because a tap is a user gesture.
   useEffect(() => {
     const v = video.current
     if (!v) return
+    v.muted = true
+    v.defaultMuted = true
+    v.setAttribute('muted', '')
     if (inView && !userPaused) v.play()?.catch(() => {})
     else v.pause()
   }, [inView, userPaused, name, still])
+
+  const [playing, setPlaying] = useState(false)
+  const toggle = () => {
+    const v = video.current
+    if (playing) {
+      setUserPaused(true)
+      v?.pause()
+    } else {
+      setUserPaused(false)
+      v?.play()?.catch(() => {})
+    }
+  }
 
   return (
     <figure id="cach-lam" className="video">
@@ -153,13 +171,15 @@ function HeroVideo() {
           <img src={`/hero/${name}-poster.jpg`} width={w} height={h} alt={alt} />
         ) : (
           <>
-            <video ref={video} key={name} autoPlay muted loop playsInline preload="auto" poster={`/hero/${name}-poster.jpg`} width={w} height={h} aria-label={alt}>
-              <source src={`/hero/${name}.webm`} type="video/webm" />
+            {/* MP4 first: iOS Safari claims WebM (VP9) but does not play it reliably; other browsers play either. */}
+            <video ref={video} key={name} autoPlay muted loop playsInline preload="auto" poster={`/hero/${name}-poster.jpg`} width={w} height={h} aria-label={alt}
+              onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}>
               <source src={`/hero/${name}.mp4`} type="video/mp4" />
+              <source src={`/hero/${name}.webm`} type="video/webm" />
             </video>
-            <button type="button" className="video-toggle" aria-label="Tạm dừng video" aria-pressed={userPaused} onClick={() => setUserPaused((p) => !p)}>
+            <button type="button" className="video-toggle" aria-label={playing ? 'Tạm dừng video' : 'Phát video'} onClick={toggle}>
               <Icon size={22}>
-                {userPaused ? (
+                {!playing ? (
                   <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
                 ) : (
                   <path d="M8 5v14M16 5v14" strokeWidth="3" />
