@@ -9,12 +9,69 @@
     <meta property="og:type" content="website" />
     <meta property="og:title" content="RotexAI — Kể cách quán bạn bán hàng. Có ngay phần mềm quản lý." />
     <meta property="og:description" content="Đơn hàng, kho, hoá đơn, công nợ chạy đúng theo cách quán bạn làm việc. Đơn nào sai ở đâu, bạn thấy ngay." />
-    <meta property="og:image" content="https://rotexai.com/hero/hero-poster.jpg" />
+    <link rel="canonical" href="https://rotexai.com/" />
+    <meta property="og:url" content="https://rotexai.com/" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:site_name" content="RotexAI" />
+    <meta property="og:image" content="https://rotexai.com/hero/v4/hero-poster.jpg" />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1350" />
+    <meta name="twitter:image" content="https://rotexai.com/hero/v4/hero-poster.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preload" as="image" href="/hero/hero-poster.jpg" />
+    <!-- The hero poster is the LCP: preload the cut that will show (the 4:5 cut below 1024 px), spec 261201 R6.
+         No fetchpriority="high": it made Lighthouse mobile 5 points worse (92 vs 97) by competing with the CSS and fonts. -->
+    <link rel="preload" as="image" href="/hero/v4/hero-poster.jpg" media="(min-width: 1024px)" />
+    <link rel="preload" as="image" href="/hero/v4/hero-tall-poster.jpg" media="(max-width: 1023px)" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+    <!-- Structured data for search (spec 261201 R12, R13): the company, the site and the hero video. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://rotexai.com/#org",
+          "name": "RotexAI",
+          "url": "https://rotexai.com/",
+          "logo": "https://rotexai.com/logo.png",
+          "email": "contact@rotexai.com",
+          "sameAs": [
+            "https://investor.rotexai.com",
+            "https://deck.rotexai.com"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://rotexai.com/#website",
+          "name": "RotexAI",
+          "url": "https://rotexai.com/",
+          "inLanguage": "vi",
+          "publisher": {
+            "@id": "https://rotexai.com/#org"
+          }
+        },
+        {
+          "@type": "VideoObject",
+          "name": "RotexAI dựng phần mềm gọi món cho quán cà phê từ một câu kể",
+          "description": "Mô phỏng giao diện: chủ Quán Mộc kể cách quán bán hàng, còn RotexAI lên kế hoạch, xây dựng và vận hành ứng dụng gọi món và doanh thu của quán.",
+          "thumbnailUrl": [
+            "https://rotexai.com/hero/v4/hero-poster.jpg",
+            "https://rotexai.com/hero/v4/hero-tall-poster.jpg"
+          ],
+          "uploadDate": "2026-12-01T00:00:00+07:00",
+          "duration": "PT25S",
+          "contentUrl": "https://rotexai.com/hero/v4/hero.mp4",
+          "inLanguage": "vi",
+          "isFamilyFriendly": true,
+          "publisher": {
+            "@id": "https://rotexai.com/#org"
+          }
+        }
+      ]
+    }
+    </script>
   </head>
   <body>
     <div id="root"></div>

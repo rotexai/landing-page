@@ -116,23 +116,52 @@ function useActiveCard(ids) {
   return active
 }
 
-// Muted loop of the simulated portal (aos video/videos/landing-hero/src/v3/Hero.tsx, HeroTall.tsx): 16:9 cut, or the 4:5 cut below
-// 1024 px. It pauses while out of view and has a pause button (WCAG 2.2.2); reduced motion gets the poster only.
-// Spec: aos docs/specs/261126-landing-hero-v3.md D11.
+// The hero files, versioned per render: GitHub Pages caches for 10 minutes and that cannot be changed, so a new render
+// gets a new folder and a visitor never mixes old and new files (aos docs/specs/261201-landing-hero-quality-seo.md D7).
+const HERO_DIR = '/hero/v4'
+
+// True once the page's `load` event has fired: the video waits for it so it never competes with the poster (the LCP),
+// the fonts or the JS (spec 261201 D5).
+function usePageLoaded() {
+  const [loaded, setLoaded] = useState(() => typeof document !== 'undefined' && document.readyState === 'complete')
+  useEffect(() => {
+    if (loaded) return
+    const on = () => setLoaded(true)
+    window.addEventListener('load', on, { once: true })
+    return () => window.removeEventListener('load', on)
+  }, [loaded])
+  return loaded
+}
+
+// Data saver on, or a 2G connection: the video waits for a tap on play (spec 261201 D6).
+const liteNetwork = () => {
+  const c = typeof navigator !== 'undefined' ? navigator.connection : undefined
+  return !!c && (!!c.saveData || /(^|-)2g$/.test(c.effectiveType ?? ''))
+}
+
+// Muted loop of the simulated portal (aos video/videos/landing-hero/src/v3/Hero.tsx, HeroTall.tsx), rendered by
+// `npm run render:v4`: the 16:9 cut at 2400x1350, or the 4:5 cut below 1024 px. It loads after the page and only while
+// in view, pauses out of view, and has a pause button under the frame (WCAG 2.2.2); reduced motion gets the poster only.
+// Specs: aos docs/specs/261126-landing-hero-v3.md D11 and 261201-landing-hero-quality-seo.md.
 function HeroVideo() {
   const still = useMedia('(prefers-reduced-motion: reduce)')
   const tall = useMedia('(max-width: 1023px)')
   const name = tall ? 'hero-tall' : 'hero'
-  const [w, h] = tall ? [1080, 1350] : [1600, 900]
+  const [w, h] = tall ? [1080, 1350] : [2400, 1350]
   const alt = 'RotexAI lên kế hoạch và dựng phần mềm gọi món cho quán cà phê từ một câu kể'
   const frame = useRef(null)
   const video = useRef(null)
+  const loaded = usePageLoaded()
+  const [lite] = useState(liteNetwork)
+  const [tapped, setTapped] = useState(false)
   const [userPaused, setUserPaused] = useState(false)
-  const [inView, setInView] = useState(true)
+  const [inView, setInView] = useState(false)
+  // The video may download once the page has loaded (and the network is not data-saving), or once play is tapped.
+  const allowed = (loaded && !lite) || tapped
 
   useEffect(() => {
     const el = frame.current
-    if (!el || typeof IntersectionObserver === 'undefined') return
+    if (!el || typeof IntersectionObserver === 'undefined') return setInView(true)
     const io = new IntersectionObserver(([e]) => setInView(e.intersectionRatio >= 0.25), { threshold: [0, 0.25] })
     io.observe(el)
     return () => io.disconnect()
@@ -142,15 +171,18 @@ function HeroVideo() {
   // iOS Safari autoplays only a muted video, and React sets `muted` as a property but never writes the
   // attribute, so it is set both ways. Low Power Mode still blocks autoplay; `playing` then stays false and
   // the button shows play, which works because a tap is a user gesture.
+  // No `autoPlay` attribute: it would start the download during page load whatever `preload` says.
   useEffect(() => {
     const v = video.current
     if (!v) return
     v.muted = true
     v.defaultMuted = true
     v.setAttribute('muted', '')
-    if (inView && !userPaused) v.play()?.catch(() => {})
-    else v.pause()
-  }, [inView, userPaused, name, still])
+    if (allowed && inView && !userPaused) {
+      v.preload = 'auto'
+      v.play()?.catch(() => {})
+    } else v.pause()
+  }, [allowed, inView, userPaused, name, still])
 
   const [playing, setPlaying] = useState(false)
   const toggle = () => {
@@ -159,37 +191,37 @@ function HeroVideo() {
       setUserPaused(true)
       v?.pause()
     } else {
+      setTapped(true)
       setUserPaused(false)
       v?.play()?.catch(() => {})
     }
   }
 
   return (
-    <figure id="cach-lam" className="video">
+    <figure id="cach-lam" className={tall ? 'video tall' : 'video'}>
       <div ref={frame} className={tall ? 'video-frame tall' : 'video-frame'}>
         {still ? (
-          <img src={`/hero/${name}-poster.jpg`} width={w} height={h} alt={alt} />
+          <img src={`${HERO_DIR}/${name}-poster.jpg`} width={w} height={h} alt={alt} />
         ) : (
-          <>
-            {/* MP4 first: iOS Safari claims WebM (VP9) but does not play it reliably; other browsers play either. */}
-            <video ref={video} key={name} autoPlay muted loop playsInline preload="auto" poster={`/hero/${name}-poster.jpg`} width={w} height={h} aria-label={alt}
-              onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}>
-              <source src={`/hero/${name}.mp4`} type="video/mp4" />
-              <source src={`/hero/${name}.webm`} type="video/webm" />
-            </video>
-            <button type="button" className="video-toggle" aria-label={playing ? 'Tạm dừng video' : 'Phát video'} onClick={toggle}>
-              <Icon size={22}>
-                {!playing ? (
-                  <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
-                ) : (
-                  <path d="M8 5v14M16 5v14" strokeWidth="3" />
-                )}
-              </Icon>
-            </button>
-          </>
+          <video ref={video} key={name} muted loop playsInline preload="none" poster={`${HERO_DIR}/${name}-poster.jpg`} width={w} height={h} aria-label={alt}
+            onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}>
+            <source src={`${HERO_DIR}/${name}.mp4`} type="video/mp4" />
+          </video>
         )}
       </div>
-      <figcaption>Mô phỏng giao diện</figcaption>
+      {/* Under the frame, so it never covers the portal's own buttons in the video (spec 261201 R11). */}
+      {!still && (
+        <button type="button" className="video-toggle" aria-label={playing ? 'Tạm dừng video' : 'Phát video'} onClick={toggle}>
+          <Icon size={22}>
+            {!playing ? (
+              <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
+            ) : (
+              <path d="M8 5v14M16 5v14" strokeWidth="3" />
+            )}
+          </Icon>
+        </button>
+      )}
+      <figcaption>Mô phỏng giao diện: chủ Quán Mộc kể cách quán bán hàng, còn RotexAI lên kế hoạch, xây dựng và vận hành ứng dụng gọi món và doanh thu của quán.</figcaption>
     </figure>
   )
 }
