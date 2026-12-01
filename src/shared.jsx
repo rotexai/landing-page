@@ -1,5 +1,5 @@
 // Pieces shared by the landing page and the marketplace page.
-import { CONTACT, CONTACT_EMAIL, DOCS_AGENTS, GUIDE, MARKET, PORTAL, PRICING, marketHref } from './config.js'
+import { CONTACT, CONTACT_EMAIL, DOCS_AGENTS, GUIDE, MARKET, PORTAL, PRICING, PRIVACY, marketHref } from './config.js'
 import { TYPES } from './erp.jsx'
 import { useDisclosure } from './useDisclosure.js'
 
@@ -173,6 +173,7 @@ export function SiteFooter({ home = '' }) {
           <span className="foot-links">
             <a href={`mailto:${CONTACT_EMAIL}`} className="small">{CONTACT_EMAIL}</a>
             <a href={PORTAL} className="small">portal.rotexai.com</a>
+            <a href={PRIVACY} className="small">Quyền riêng tư</a>
           </span>
         </div>
       </div>

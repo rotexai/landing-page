@@ -1,0 +1,49 @@
+/* Privacy policy page. Tokens, type and pills come from landing.css; the layout follows the guide's articles (a
+   contents list on the left, numbered sections on the right). */
+.pv-head { display: grid; gap: 16px; max-width: 860px; padding-top: 40px; }
+.pv-langs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.pv-lang { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; font-size: var(--fs-small); }
+.pv-lang[aria-current='true'] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.pv-lang:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 999px; }
+.pv-eyebrow { font-weight: 600; }
+.pv-lead { max-width: 680px; color: var(--muted); }
+
+.pv-body { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 64px; margin-top: 56px; padding-bottom: 96px; }
+.pv-toc { position: sticky; top: calc(var(--bar-h) + 32px); align-self: start; }
+.pv-toc-h { margin: 0 0 8px 12px; font-weight: 600; }
+.pv-toc ol { display: grid; gap: 2px; }
+.pv-toc a { display: flex; gap: 12px; padding: 8px 12px; border-radius: 10px; font-size: var(--fs-small); font-weight: 500; }
+.pv-toc a:hover { background: var(--grey); }
+.pv-num { flex: none; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: var(--fs-small); font-weight: 500; color: var(--blue); }
+
+.pv-sections { display: grid; max-width: 760px; }
+.pv-sec { display: grid; gap: 14px; padding: 32px 0; border-top: 1px solid var(--line); }
+.pv-sec:first-child { padding-top: 0; border-top: 0; }
+.pv-sec .title { display: flex; align-items: baseline; gap: 12px; margin-bottom: 4px; font-weight: 600; }
+.pv-sec p, .pv-sec li { color: var(--ink-soft); }
+.pv-sec ul { display: grid; gap: 8px; padding-left: 22px; list-style: disc; }
+.pv-sec a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+
+.pv-table { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; }
+.pv-table table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
+.pv-table th, .pv-table td { padding: 12px 16px; text-align: left; vertical-align: top; }
+.pv-table thead th { background: var(--grey); font-weight: 600; }
+.pv-table tbody tr + tr > * { border-top: 1px solid var(--line); }
+.pv-table tbody th { font-weight: 600; }
+.pv-table td { color: var(--ink-soft); }
+
+@media (max-width: 900px) {
+  .pv-body { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 40px; padding-bottom: 64px; }
+  .pv-toc { display: none; }
+}
+/* Phones: each row becomes a card, every cell under its column heading. */
+@media (max-width: 640px) {
+  .pv-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .pv-table table, .pv-table tbody, .pv-table tr, .pv-table th, .pv-table td { display: block; }
+  .pv-table tbody tr { padding: 14px 16px; }
+  .pv-table tbody tr + tr > * { border-top: 0; }
+  .pv-table tbody tr + tr { border-top: 1px solid var(--line); }
+  .pv-table tbody th, .pv-table td { padding: 0; }
+  .pv-table td { margin-top: 10px; }
+  .pv-table [data-label]::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 600; letter-spacing: .02em; color: var(--muted); }
+}
