@@ -6,7 +6,7 @@ export default {
   eyebrow: 'Quyền riêng tư',
   heading: 'Chính sách quyền riêng tư',
   lead: 'Dữ liệu cá nhân nào RotexAI thu thập, vì sao, ai khác cùng xử lý, chúng tôi giữ trong bao lâu và bạn kiểm soát thế nào.',
-  updated: 'Cập nhật lần cuối: ngày 1 tháng 12 năm 2026',
+  updated: 'Cập nhật lần cuối: ngày 13 tháng 12 năm 2026',
   toc: 'Trên trang này',
   sections: [
     {
@@ -42,10 +42,22 @@ export default {
       id: 'sign-in',
       title: 'Đăng nhập bằng Google hoặc GitHub',
       blocks: [
-        { p: 'Khi bạn chọn “Tiếp tục với Google” hoặc “Tiếp tục với GitHub”, chúng tôi chỉ xin hồ sơ cơ bản của bạn: tên, địa chỉ email và mã tài khoản. Từ GitHub, chúng tôi cũng đọc các địa chỉ email trong tài khoản của bạn để tìm địa chỉ chính đã được xác minh. Chúng tôi không bao giờ thấy mật khẩu Google hay GitHub của bạn, và chúng tôi không thể đăng bài, đọc tệp của bạn hay thực hiện thao tác trong tài khoản Google hoặc GitHub của bạn.' },
+        { p: 'Khi bạn chọn “Tiếp tục với Google” hoặc “Tiếp tục với GitHub”, chúng tôi chỉ xin hồ sơ cơ bản của bạn: tên, địa chỉ email và mã tài khoản. Từ GitHub, chúng tôi cũng đọc các địa chỉ email trong tài khoản của bạn để tìm địa chỉ chính đã được xác minh. Chúng tôi không bao giờ thấy mật khẩu Google hay GitHub của bạn. Việc đăng nhập không bao giờ cho phép chúng tôi đăng bài, đọc tệp của bạn hay thực hiện thao tác trong tài khoản Google hoặc GitHub của bạn; chỉ các kết nối ở mục tiếp theo mới làm được việc đó, và chỉ sau khi bạn thiết lập chúng.' },
         { p: 'Chúng tôi chỉ dùng dữ liệu này để tạo tài khoản RotexAI và đăng nhập cho bạn. Nếu email đó đã thuộc về một tài khoản RotexAI, bạn chỉ cần xác nhận một lần, bằng mật khẩu của tài khoản đó hoặc qua liên kết chúng tôi gửi qua email, trước khi hai tài khoản được liên kết.' },
         { p: 'Chúng tôi không giữ mã truy cập mà Google hoặc GitHub cấp cho chúng tôi khi bạn đăng nhập. Bạn có thể thu hồi quyền truy cập của RotexAI bất cứ lúc nào trong tài khoản Google của mình (mục Bảo mật, Ứng dụng và dịch vụ của bên thứ ba) hoặc trên GitHub (mục Settings, Applications); việc này không xóa tài khoản RotexAI của bạn (xem mục Quyền của bạn).' },
         { p: 'Việc chúng tôi sử dụng thông tin nhận được từ Google API tuân theo Google API Services User Data Policy (Chính sách dữ liệu người dùng của các dịch vụ Google API), bao gồm các yêu cầu Limited Use (Sử dụng hạn chế).' },
+      ],
+    },
+    {
+      id: 'connectors',
+      title: 'Kết nối ứng dụng khác với quy trình của bạn',
+      blocks: [
+        { p: 'Bạn có thể kết nối tài khoản mà doanh nghiệp dùng ở các ứng dụng khác, như Google Trang tính, Google Drive, Google Lịch, Zalo, MISA, KiotViet và Sapo, để các quy trình trong dự án của bạn sử dụng. Việc này tách biệt với đăng nhập, và bạn tự chọn từng kết nối. Bạn kết nối bằng tài khoản của chính bạn trong ứng dụng đó.' },
+        { p: 'Chúng tôi giữ: khóa hoặc mã truy cập của tài khoản đó, ở dạng mã hóa, để quy trình chạy được khi bạn không có mặt; tên tài khoản; và nhật ký mỗi lần gọi (thời gian, quy trình, địa chỉ được gọi và kết quả), trong 7 ngày với gói Free, 30 ngày với Plus và Gold, hoặc 90 ngày với Diamond.' },
+        { p: 'Chúng tôi dùng để làm gì: chỉ để chạy các quy trình bạn cho phép. Quy trình gửi dữ liệu đến ứng dụng và đọc dữ liệu từ ứng dụng đó; ứng dụng nhận những gì quy trình gửi cho nó, theo điều khoản riêng của ứng dụng. Dữ liệu quy trình đọc được xử lý để chạy quy trình đó, và chỉ được lưu ở nơi quy trình ghi vào, như bảng dữ liệu và lịch sử chạy của dự án.' },
+        { p: 'Chúng tôi không làm gì: không bán dữ liệu này, không dùng để quảng cáo, và không dùng để huấn luyện mô hình AI. Nhân viên của chúng tôi không đọc dữ liệu này, trừ khi bạn nhờ chúng tôi hỗ trợ, hoặc khi bảo mật hay pháp luật yêu cầu.' },
+        { p: 'Dữ liệu Google: với Google Trang tính, chúng tôi đọc và sửa các bảng tính mà quy trình của bạn chỉ định. Với Google Drive, chúng tôi chỉ truy cập các tệp do quy trình tạo ra hoặc do bạn chọn. Với Google Lịch, chúng tôi đọc, tạo và sửa sự kiện. Việc chúng tôi sử dụng thông tin nhận được từ Google API tuân theo Google API Services User Data Policy, bao gồm các yêu cầu Limited Use.' },
+        { p: 'Ngừng kết nối: gỡ kết nối trong dự án, chúng tôi sẽ xóa khóa hoặc mã truy cập. Bạn cũng có thể thu hồi quyền ngay trong ứng dụng đó; với Google, vào mục Bảo mật, Ứng dụng và dịch vụ của bên thứ ba.' },
       ],
     },
     {
@@ -94,6 +106,7 @@ export default {
             'Tài khoản và các dự án của bạn: trong suốt thời gian bạn giữ tài khoản. Khi bạn yêu cầu xóa tài khoản, chúng tôi sẽ xóa tài khoản và dữ liệu của các dự án của bạn trong vòng 30 ngày.',
             'Hóa đơn và hồ sơ thanh toán: trong thời gian mà luật kế toán và luật thuế Việt Nam yêu cầu.',
             'Nhật ký máy chủ: 14 ngày.',
+            'Kết nối với ứng dụng khác: khóa hoặc mã truy cập được giữ đến khi bạn gỡ kết nối; nhật ký mỗi lần gọi được giữ 7 ngày (gói Free), 30 ngày (Plus và Gold) hoặc 90 ngày (Diamond).',
             'Tin nhắn từ biểu mẫu liên hệ: lưu dưới dạng email trong hộp thư của chúng tôi, trong thời gian chúng tôi cần để hỗ trợ bạn.',
             'Bản sao lưu: dữ liệu đã xóa có thể còn trong các bản sao lưu cơ sở dữ liệu cho đến khi những bản sao lưu đó được thay thế.',
           ],
