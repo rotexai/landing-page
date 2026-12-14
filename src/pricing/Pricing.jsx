@@ -1,7 +1,7 @@
 import '../landing.css'
 import './pricing.css'
 import { PORTAL } from '../config.js'
-import { HEADLINE, LIMIT_ROWS, PLANS, vnd } from '../plans.js'
+import { HEADLINE, LIMIT_ROWS, PLANS, TRIGGER_NOTE, vnd } from '../plans.js'
 import { Icon, SiteFooter, SiteHeader } from '../shared.jsx'
 
 // rotexai.com/pricing/ (aos docs/specs/261117-landing-airtable-style.md, A12). Prices and limits: ../plans.js.
@@ -21,7 +21,7 @@ const FAQ = [
   },
   {
     q: 'Giới hạn tính theo dự án hay tài khoản?',
-    a: 'Theo tài khoản: một gói áp dụng cho mọi dự án của bạn. Riêng quy trình, bảng dữ liệu và nút được tính trong từng dự án.',
+    a: 'Theo tài khoản: một gói áp dụng cho mọi dự án của bạn. Riêng số quy trình, bảng dữ liệu và thành viên được tính trong từng dự án.',
   },
   {
     q: 'Dùng quá giới hạn thì sao?',
@@ -73,6 +73,7 @@ export default function Pricing() {
         <ul className="plans" aria-label="Các gói">
           {PLANS.map((p) => <PlanCard key={p.id} plan={p} />)}
         </ul>
+        <p className="pr-note">{TRIGGER_NOTE}</p>
         <p className="pr-pay small">Thanh toán bằng chuyển khoản VietQR, xác nhận tự động.</p>
 
         <section className="section pr-compare" aria-labelledby="so-sanh">

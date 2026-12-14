@@ -1,53 +1,65 @@
-// The plans on rotexai.com/pricing/ (aos docs/specs/261117-landing-airtable-style.md, A12).
+// The plans on rotexai.com/pricing/ (aos docs/specs/261213-plan-limits.md, "The plans", R-26).
 // Prices: aos codebase/data-plane/killbill/catalogs/vnd.xml (VND per month). Limits: killbill/limits/limits.yaml
-// (null = unlimited); projects is per account, team_members is seats per project with the owner's included. Compute hours are compute units x 72 (catalog src/config/planLimits.js CU_HOURS_PER_UNIT).
-// This is a copy: a price or limit change there must change here too (the spec's R15 check compares them).
+// (null = unlimited). Keys below are the yaml keys. projects is per account; team_members is seats per project with the
+// owner's included; build_hours_first_30_days is the allowance in a user's first 30 days.
+// Not shown on purpose: compute speed (not a sold meter) and custom domains (not sold before they exist).
+// This is a copy: a price or limit change there must change here too. `npm run check:plans` compares every price and
+// every limit on this page with those two files and fails on any difference (CI should run it).
 
 export const PLANS = [
   {
     id: 'free', name: 'Free', price: 0, line: 'Thử với tối đa 3 dự án.',
-    limits: { projects: 3, team_members: 2, storage_gb: 2, ai_requests_per_month: 100, workflow_executions_per_day: 50, compute_units: 1, history_retention_days: 7, custom_domain: false, workflows_per_project: 30, tables_per_project: 15, nodes_per_workflow: 10 },
+    limits: { workflow_triggers_per_month: 300, build_hours_per_month: 1, build_hours_first_30_days: 3, steps_per_workflow: 15, run_minutes_max: 5, team_members: 5, projects: 3, storage_gb: 2, ai_requests_per_month: 100, history_retention_days: 7, public_project: false, workflows_per_project: 30, tables_per_project: 15 },
   },
   {
-    id: 'plus', name: 'Plus', price: 299000, popular: true, line: 'Tối đa 20 dự án.',
-    limits: { projects: 20, team_members: 5, storage_gb: 10, ai_requests_per_month: 300, workflow_executions_per_day: 200, compute_units: 3, history_retention_days: 30, custom_domain: false, workflows_per_project: null, tables_per_project: null, nodes_per_workflow: null },
+    id: 'lite', name: 'Lite', price: 25000, line: 'Dự án công khai đầu tiên, tối đa 10 dự án.',
+    limits: { workflow_triggers_per_month: 800, build_hours_per_month: 1.5, build_hours_first_30_days: 3, steps_per_workflow: 20, run_minutes_max: 5, team_members: 15, projects: 10, storage_gb: 5, ai_requests_per_month: 200, history_retention_days: 7, public_project: true, workflows_per_project: null, tables_per_project: null },
   },
   {
-    id: 'gold', name: 'Gold', price: 599000, line: 'Thêm tên miền riêng.',
-    limits: { projects: null, team_members: 10, storage_gb: 30, ai_requests_per_month: 1000, workflow_executions_per_day: 400, compute_units: 5, history_retention_days: 90, custom_domain: true, workflows_per_project: null, tables_per_project: null, nodes_per_workflow: null },
+    id: 'plus', name: 'Plus', price: 299000, popular: true, line: 'Tối đa 20 dự án, lịch sử 30 ngày.',
+    limits: { workflow_triggers_per_month: 5000, build_hours_per_month: 10, build_hours_first_30_days: 10, steps_per_workflow: 20, run_minutes_max: 15, team_members: 20, projects: 20, storage_gb: 10, ai_requests_per_month: 300, history_retention_days: 30, public_project: true, workflows_per_project: null, tables_per_project: null },
   },
   {
-    id: 'diamond', name: 'Diamond', price: 1199000, line: 'Lưu lịch sử một năm.',
-    limits: { projects: null, team_members: 20, storage_gb: 80, ai_requests_per_month: 4000, workflow_executions_per_day: 1000, compute_units: 10, history_retention_days: 365, custom_domain: true, workflows_per_project: null, tables_per_project: null, nodes_per_workflow: null },
+    id: 'gold', name: 'Gold', price: 599000, line: 'Không giới hạn dự án.',
+    limits: { workflow_triggers_per_month: 12000, build_hours_per_month: 30, build_hours_first_30_days: 30, steps_per_workflow: 40, run_minutes_max: 30, team_members: 50, projects: null, storage_gb: 30, ai_requests_per_month: 1000, history_retention_days: 90, public_project: true, workflows_per_project: null, tables_per_project: null },
+  },
+  {
+    id: 'diamond', name: 'Diamond', price: 1499000, line: 'Lưu lịch sử một năm.',
+    limits: { workflow_triggers_per_month: 30000, build_hours_per_month: 40, build_hours_first_30_days: 40, steps_per_workflow: 50, run_minutes_max: 60, team_members: null, projects: null, storage_gb: 80, ai_requests_per_month: 4000, history_retention_days: 365, public_project: true, workflows_per_project: null, tables_per_project: null },
   },
 ]
 
-export const CU_HOURS_PER_UNIT = 72
+// One line under the plan cards: what a workflow trigger is (spec D-19, R-26).
+export const TRIGGER_NOTE = 'Lưu, nhập dữ liệu và tự động hóa được tính. Xem hằng ngày thì miễn phí.'
 
 const num = new Intl.NumberFormat('vi-VN')
 export const vnd = (n) => `${num.format(n)} ₫`
 const count = (n) => (n === null ? 'Không giới hạn' : num.format(n))
+const hours = (n) => `${num.format(n)} giờ`
 
-// Labels follow the portal's Plans page (portal src/i18n/locales/vi/plans.json, limits.*).
+// Labels follow the portal's Plans page (portal src/i18n/locales/vi/plans.json, limits.*). Customers see a workflow
+// trigger as "lượt chạy quy trình".
 export const LIMIT_ROWS = [
-  { key: 'projects', label: 'Dự án', show: (l) => count(l.projects) },
+  { key: 'workflow_triggers_per_month', label: 'Lượt chạy quy trình / tháng', show: (l) => count(l.workflow_triggers_per_month) },
+  { key: 'build_hours_per_month', label: 'Giờ xây dựng / tháng', show: (l) => hours(l.build_hours_per_month) },
+  { key: 'build_hours_first_30_days', label: 'Giờ xây dựng trong 30 ngày đầu', show: (l) => hours(l.build_hours_first_30_days) },
+  { key: 'steps_per_workflow', label: 'Số bước mỗi quy trình', show: (l) => count(l.steps_per_workflow) },
+  { key: 'run_minutes_max', label: 'Một lần chạy dài nhất', show: (l) => `${num.format(l.run_minutes_max)} phút` },
   { key: 'team_members', label: 'Thành viên / dự án', show: (l) => count(l.team_members) },
+  { key: 'projects', label: 'Dự án', show: (l) => count(l.projects) },
   { key: 'storage_gb', label: 'Dung lượng', show: (l) => `${num.format(l.storage_gb)} GB` },
   { key: 'ai_requests_per_month', label: 'Yêu cầu AI / tháng', show: (l) => count(l.ai_requests_per_month) },
-  { key: 'workflow_executions_per_day', label: 'Lần chạy quy trình / ngày', show: (l) => count(l.workflow_executions_per_day) },
-  { key: 'compute_units', label: 'Giờ tính toán / tháng', show: (l) => `${num.format(l.compute_units * CU_HOURS_PER_UNIT)} giờ` },
   { key: 'history_retention_days', label: 'Lưu giữ lịch sử', show: (l) => `${num.format(l.history_retention_days)} ngày` },
-  { key: 'custom_domain', label: 'Tên miền riêng', show: (l) => (l.custom_domain ? 'Có' : 'Không') },
+  { key: 'public_project', label: 'Dự án công khai', show: (l) => (l.public_project ? 'Có' : 'Không') },
   { key: 'workflows_per_project', label: 'Quy trình trong mỗi dự án', show: (l) => count(l.workflows_per_project) },
   { key: 'tables_per_project', label: 'Bảng dữ liệu trong mỗi dự án', show: (l) => count(l.tables_per_project) },
-  { key: 'nodes_per_workflow', label: 'Nút trong mỗi quy trình', show: (l) => count(l.nodes_per_workflow) },
 ]
 
 // The five limits each plan card lists (the rest are in the comparison table).
 export const HEADLINE = [
+  { key: 'workflow_triggers_per_month', show: (l) => [num.format(l.workflow_triggers_per_month), 'lượt chạy quy trình / tháng'] },
+  { key: 'build_hours_per_month', show: (l) => [hours(l.build_hours_per_month), 'xây dựng / tháng'] },
   { key: 'projects', show: (l) => (l.projects === null ? ['Không giới hạn', 'dự án'] : [num.format(l.projects), 'dự án']) },
-  { key: 'team_members', show: (l) => [num.format(l.team_members), 'thành viên / dự án'] },
+  { key: 'team_members', show: (l) => (l.team_members === null ? ['Không giới hạn', 'thành viên / dự án'] : [num.format(l.team_members), 'thành viên / dự án']) },
   { key: 'storage_gb', show: (l) => [`${num.format(l.storage_gb)} GB`, 'dung lượng'] },
-  { key: 'ai_requests_per_month', show: (l) => [num.format(l.ai_requests_per_month), 'yêu cầu AI / tháng'] },
-  { key: 'workflow_executions_per_day', show: (l) => [num.format(l.workflow_executions_per_day), 'lần chạy quy trình / ngày'] },
 ]
