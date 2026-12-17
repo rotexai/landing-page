@@ -1,4 +1,4 @@
-/* Privacy policy page. Tokens, type and pills come from landing.css; the layout follows the guide's articles (a
+/* The pages under /legal/. Tokens, type and pills come from landing.css; the layout follows the guide's articles (a
    contents list on the left, numbered sections on the right). */
 .pv-head { display: grid; gap: 16px; max-width: 860px; padding-top: 40px; }
 .pv-langs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
@@ -32,11 +32,29 @@
 .pv-table tbody th { font-weight: 600; }
 .pv-table td { color: var(--ink-soft); }
 
+/* /legal/: the owner's details, then one row per document. */
+.pv-docs { display: grid; max-width: 860px; margin-top: 56px; padding-bottom: 96px; border-top: 1px solid var(--line); }
+.pv-docs a { display: grid; gap: 6px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+.pv-docs a:hover .title { color: var(--blue); }
+.pv-docs a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 10px; }
+.pv-docs .title { font-weight: 600; }
+.pv-doc-lead { max-width: 680px; color: var(--ink-soft); }
+
+.pv-owner-block { display: grid; gap: 16px; max-width: 860px; margin-top: 56px; }
+.pv-owner-block + .pv-docs { margin-top: 40px; }
+.pv-owner { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; margin: 0; }
+.pv-owner > div { display: grid; gap: 4px; }
+.pv-owner dt, .pv-owner dd { margin: 0; }
+.pv-owner dd { color: var(--ink-soft); overflow-wrap: anywhere; }
+
 @media (max-width: 900px) {
   .pv-body { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 40px; padding-bottom: 64px; }
   .pv-toc { display: none; }
 }
-/* Phones: each row becomes a card, every cell under its column heading. */
+/* Phones: the owner details stack; each table row becomes a card, every cell under its column heading. */
+@media (max-width: 640px) {
+  .pv-owner { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 640px) {
   .pv-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .pv-table table, .pv-table tbody, .pv-table tr, .pv-table th, .pv-table td { display: block; }

@@ -1,5 +1,6 @@
 // Pieces shared by the landing page and the marketplace page.
-import { CONTACT, CONTACT_EMAIL, DOCS_AGENTS, GUIDE, MARKET, PORTAL, PRICING, PRIVACY, marketHref } from './config.js'
+import { CONTACT, CONTACT_EMAIL, DOCS_AGENTS, GUIDE, LEGAL, LEGAL_COMPLAINTS, LEGAL_PRIVACY, LEGAL_TERMS, MARKET, PORTAL, PRICING, marketHref } from './config.js'
+import { OWNER } from './legal/owner.js'
 import { TYPES } from './erp.jsx'
 import { useDisclosure } from './useDisclosure.js'
 
@@ -173,10 +174,14 @@ export function SiteFooter({ home = '' }) {
           <span className="foot-links">
             <a href={`mailto:${CONTACT_EMAIL}`} className="small">{CONTACT_EMAIL}</a>
             <a href={PORTAL} className="small">portal.rotexai.com</a>
-            <a href={PRIVACY} className="small">Quyền riêng tư</a>
+            <a href={LEGAL} className="small">Pháp lý</a>
+            <a href={LEGAL_TERMS} className="small">Điều khoản</a>
+            <a href={LEGAL_PRIVACY} className="small">Quyền riêng tư</a>
+            <a href={LEGAL_COMPLAINTS} className="small">Khiếu nại</a>
           </span>
         </div>
       </div>
+      <p className="small foot-owner wrap">{OWNER.nameVi} · Chủ hộ: {OWNER.ownerName} · MST: {OWNER.taxCode || '[mã số thuế]'} · {OWNER.addressVi}</p>
     </footer>
   )
 }

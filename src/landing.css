@@ -275,6 +275,7 @@ p { text-wrap: pretty; }
 .foot-strip { background: var(--grey); }
 .foot a.small:hover { color: var(--ink); }
 .foot-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.foot-owner { margin: 24px auto 0; padding-bottom: 32px; overflow-wrap: anywhere; }
 @media (max-width: 760px) {
   .foot { margin-top: 72px; }
 }

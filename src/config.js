@@ -7,8 +7,14 @@ export const GUIDE = '/docs/'
 export const DOCS_AGENTS = '/docs/coding-agents/'
 export const CONTACT = '/contact/'
 export const CONTACT_EMAIL = 'contact@rotexai.com'
-// The privacy policy; the Google sign-in consent screen links here (aos docs/specs/261201-social-sign-in.md).
-export const PRIVACY = '/privacy/'
+// The legal pages (aos docs/specs/261212-terms-acceptance.md): /legal/ lists the documents, and the sign-up page links to
+// the terms and the privacy policy. The old /privacy/ address stays: the Google sign-in consent screen links there
+// (docs/specs/261201-social-sign-in.md).
+export const LEGAL = '/legal/'
+export const LEGAL_TERMS = '/legal/terms/'
+export const LEGAL_PRIVACY = '/legal/privacy/'
+export const LEGAL_COMPLAINTS = '/legal/complaints/'
+export const LEGAL_PRICING_PAYMENT = '/legal/pricing-payment/'
 
 // The contact form (aos docs/specs/261126-contact-page.md) posts to a Cloudflare Worker after a Turnstile check. Both
 // come from GitHub repo variables at build time; with either unset the form asks visitors to write to CONTACT_EMAIL.

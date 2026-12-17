@@ -1,8 +1,9 @@
-// rotexai.com/privacy/ in English, the source text; copy.vi.js is its translation and keeps the same shape and ids.
+// rotexai.com/legal/privacy/ in English, the source text; copy.vi.js is its translation and keeps the same shape and ids.
 // Each fact here was checked against the platform on 2026-12-01 (aos docs/specs/261201-social-sign-in.md) and, for the
 // connections section, on 2026-12-13 (aos docs/specs/261213-workflow-connections.md): change the
-// text when the platform changes. A block is { p }, { ul: [...] } or { table: { head, rows } }; contact@rotexai.com in
-// any text becomes a mail link.
+// text when the platform changes. Blocks and links: ../LegalPage.jsx.
+import { ownerEn } from '../owner.js'
+
 export default {
   lang: 'en',
   title: 'Privacy policy — RotexAI',
@@ -10,7 +11,7 @@ export default {
   eyebrow: 'Privacy',
   heading: 'Privacy policy',
   lead: 'What personal data RotexAI collects, why, who else handles it, how long we keep it and how you control it.',
-  updated: 'Last updated: 17 December 2026',
+  updated: 'Last updated: 29 December 2026',
   toc: 'On this page',
   sections: [
     {
@@ -18,7 +19,7 @@ export default {
       title: 'Who we are',
       blocks: [
         { p: 'RotexAI builds business software from a description: you describe what your business needs, and our AI builder builds the app. This policy covers rotexai.com, the portal (portal.rotexai.com), our sign-in pages (auth.rotexai.com), the apps you build and publish with RotexAI, and our MCP connector for AI assistants and coding agents.' },
-        { p: 'In this policy, “RotexAI”, “we” and “us” mean the team that runs these services. For anything about your data, write to contact@rotexai.com.' },
+        { p: `In this policy, “RotexAI”, “we” and “us” mean ${ownerEn}, the household business that runs these services. For anything about your data, write to contact@rotexai.com.` },
       ],
     },
     {
@@ -36,6 +37,7 @@ export default {
               ['Your plan, your invoices, and the bank transfer details SePay sends us (amount, transfer note, bank reference)', 'When you pay for a plan', 'To bill you and confirm your payment'],
               ['Your name, email, message, and your phone and company if you give them; your IP address, browser, device, time zone and the page you came from', 'When you send the contact form', 'To reply to you and to block spam'],
               ['Your IP address, your browser and the requests it makes', 'Whenever you use our services', 'To keep them working and secure'],
+              ['The minutes when you are active in the portal, against your account: the page is in front of you and you click, type or scroll. Never what you click or type', 'When you use the portal', 'To understand how the product is used and improve it'],
               ['Page views, counted without cookies', 'When you visit rotexai.com', 'To see which pages help people'],
             ],
           },
@@ -57,8 +59,8 @@ export default {
       id: 'connectors',
       title: 'Connecting other apps to your workflows',
       blocks: [
-        { p: 'You can connect the accounts your business uses in other apps, such as Google Sheets, Google Drive, Google Calendar, Gmail (sending only), Zalo, MISA, KiotViet and Sapo, so that the workflows in your project can use them. This is separate from signing in, and you choose each connection. You connect your own account in that app.' },
-        { p: 'What we keep: the key or access token for that account (for Zalo, also the id and secret of the Zalo app you created), encrypted, so your workflows can run when you are not there; the account’s name; and a log of each call (time, workflow, address called and result), for 7 days on Free, 30 days on Plus and Gold, or 90 days on Diamond.' },
+        { p: 'You can connect the accounts your business uses in other apps, such as Google Sheets, Google Drive, Google Calendar, Gmail (sending only) and MISA, so that the workflows in your project can use them. This is separate from signing in, and you choose each connection. You connect your own account in that app.' },
+        { p: 'What we keep: the key or access token for that account encrypted, so your workflows can run when you are not there; the account’s name; and a log of each call (time, workflow, address called and result), for 7 days on Free, 30 days on Plus and Gold, or 90 days on Diamond.' },
         { p: 'What we do with it: we use the connection only to run the workflows you allow. A workflow sends data to the app and reads data from it, and the app receives what the workflow sends, under its own terms. Data a workflow reads is processed to run that workflow, and kept only where the workflow puts it, such as your project’s tables and run history.' },
         { p: 'What we do not do: we do not sell this data, use it for advertising, or use it to train AI models. Our staff do not read it unless you ask us for help, or we must for security or by law.' },
         { p: 'Google data: with Google Sheets and Google Drive, we reach only the files your workflows create or you choose, and nothing else in your Google account. With Google Calendar, we read, create and change events. With Gmail, we only send emails that your workflows are set up to send; we do not read, list or delete your mail. Our use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements.' },
@@ -70,17 +72,17 @@ export default {
       title: 'AI models',
       blocks: [
         { p: 'Our AI builder uses models from OpenAI and Anthropic to plan and build your apps. When you work with it, what you write and the parts of your project it needs are sent to them to be processed. Under their business terms, they do not use this data to train their models.' },
-        { p: 'If you connect RotexAI to an AI assistant you use yourself, such as Claude, ChatGPT, Claude Code or Codex, that assistant reads what you ask it to read, under your own account with that company.' },
+        { p: 'If you connect RotexAI to an AI assistant you use yourself, such as Claude, ChatGPT, Claude Code or Codex, that assistant reads what you ask it to read, under your own account with that provider.' },
       ],
     },
     {
       id: 'others',
       title: 'Who else handles your data',
       blocks: [
-        { p: 'We run our own servers and databases. These companies handle some data for us, only for the purpose listed:' },
+        { p: 'We run our own servers and databases. These providers handle some data for us, only for the purpose listed:' },
         {
           table: {
-            head: ['Company', 'What they do for us'],
+            head: ['Provider', 'What they do for us'],
             rows: [
               ['OpenAI, Anthropic', 'AI models that plan and build your apps'],
               ['Cloudflare', 'Stores the files you upload, such as logos and cover images; runs the computers that build your apps and run their code steps; keeps your workflows’ run history older than 30 days; runs the contact form and its spam check (Turnstile); counts page views on rotexai.com without cookies'],
@@ -91,8 +93,41 @@ export default {
             ],
           },
         },
-        { p: 'Some of them process data outside Vietnam, including in the United States. Each gets only what it needs to do its job.' },
+        { p: 'Some of them process data outside Vietnam, including in the United States. Each gets only what it needs to do its job. The next section lists them.' },
         { p: 'We also disclose data when the law requires it, for example to answer a lawful request from a Vietnamese authority.' },
+      ],
+    },
+    {
+      id: 'transfers',
+      title: 'Recipients outside Vietnam',
+      blocks: [
+        { p: 'Sending personal data to the companies below, whose servers or staff are outside Vietnam, is a cross-border transfer of personal data under Article 20 of Law 91/2025 on personal data protection. The table lists each recipient, the country where it processes the data, why, and which data it gets.' },
+        {
+          table: {
+            head: ['Recipient', 'Country', 'Purpose', 'Data'],
+            rows: [
+              ['OpenAI', 'United States', 'AI model that plans and builds your apps', 'What you write to the AI builder and the parts of your project it needs'],
+              ['Anthropic', 'United States', 'AI model that plans and builds your apps', 'What you write to the AI builder and the parts of your project it needs'],
+              // OWNER: confirm where Cloudflare stores uploaded files and runs the contact form (the bucket location is not pinned to a region)
+              ['Cloudflare', 'United States, and the other countries where its network runs', 'Stores the files you upload; runs the contact form and its spam check; counts page views without cookies; runs the sandboxes that build and run your apps', 'Uploaded files; contact form fields and IP address; IP address of page views; the code and data of your project while it builds or runs'],
+              ['GitHub', 'United States', 'Hosts rotexai.com; signs you in if you choose GitHub', 'IP address and browser of visitors; name, email address and account id if you sign in with GitHub'],
+              ['Google', 'United States', 'Signs you in if you choose Google; serves the fonts on rotexai.com', 'Name, email address and account id if you sign in with Google; IP address and browser of visitors'],
+              // OWNER: confirm the country where Lark processes our email (Lark Technologies is based in Singapore; its data centres may also be in the United States)
+              ['Lark', 'Singapore', 'Sends our emails and holds the contact@rotexai.com mailbox', 'Your email address and the content of emails we send you or you send us'],
+            ],
+          },
+        },
+        { p: 'SePay, which tells us when your bank transfer arrives, processes data in Vietnam and is not in this table.' },
+        { p: 'What we do to protect the data:' },
+        {
+          ul: [
+            'we send each recipient only what it needs for its purpose;',
+            'we use business terms under which OpenAI and Anthropic do not train their models on your data, and we use the providers’ own security measures on top of HTTPS;',
+            // OWNER: confirm the transfer impact assessment dossier is prepared and filed with the competent authority (Law 91/2025 Art. 20)
+            'we prepare a transfer impact assessment dossier and give it to the competent authority, as Article 20 requires;',
+            'you can ask us to stop using your data, or withdraw your consent, as described in “Your rights”. Writing to contact@rotexai.com is enough.',
+          ],
+        },
       ],
     },
     {
@@ -110,6 +145,7 @@ export default {
           ul: [
             'Your account and your projects: for as long as you keep your account. When you ask us to delete your account, we delete it and your projects’ data within 30 days.',
             'Invoices and payment records: for as long as Vietnamese accounting and tax law requires.',
+            'The minutes when you were active in the portal: 13 months.',
             'Server logs: 14 days.',
             'Connections to other apps: the key or token is kept until you remove the connection; call logs are kept for 7 days on Free, 30 on Plus and Gold, and 90 on Diamond.',
             'Your workflows’ run history (what each run received, what it returned and each of its steps): 7 days on Free and Lite, 30 on Plus, 90 on Gold and 365 on Diamond. Runs older than 30 days are kept in Cloudflare R2 storage. When you move to a plan that keeps fewer days, runs past its days are deleted 30 days later.',
@@ -123,7 +159,7 @@ export default {
       id: 'security',
       title: 'How we protect it',
       blocks: [
-        { p: 'Everything travels over HTTPS. Passwords are stored only as one-way hashes, never in readable form. You can turn on two-step verification with an authenticator app in the portal, under Settings, Security. Access to our servers and databases is limited to the people who run RotexAI, over a private network, and they look at your data only to support you or to keep the service running.' },
+        { p: 'Everything travels over HTTPS. Passwords are stored only as one-way hashes, never in readable form. You can turn on two-step verification with an authenticator app in the portal, under Settings, Security. Access to our servers and databases is limited to the people who run RotexAI, over a private network, and they look at your data only to support you, to keep the service running, or to understand how the product is used.' },
       ],
     },
     {
@@ -159,7 +195,10 @@ export default {
     {
       id: 'contact',
       title: 'Contact',
-      blocks: [{ p: 'Questions about this policy or your data: contact@rotexai.com.' }],
+      blocks: [
+        { p: 'Questions about this policy or your data: contact@rotexai.com. To complain, see rotexai.com/legal/complaints.' },
+        { p: 'This policy is in Vietnamese and English. If the two differ, the Vietnamese version prevails.' },
+      ],
     },
   ],
 }

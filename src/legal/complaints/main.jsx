@@ -1,9 +1,11 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import Privacy from './Privacy.jsx'
+import LegalPage from '../LegalPage.jsx'
+import en from './copy.en.js'
+import vi from './copy.vi.js'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <Privacy />
+    <LegalPage copy={{ vi, en }} />
   </StrictMode>,
 )
