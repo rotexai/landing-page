@@ -6,7 +6,7 @@ export default {
   eyebrow: 'Quyền riêng tư',
   heading: 'Chính sách quyền riêng tư',
   lead: 'Dữ liệu cá nhân nào RotexAI thu thập, vì sao, ai khác cùng xử lý, chúng tôi giữ trong bao lâu và bạn kiểm soát thế nào.',
-  updated: 'Cập nhật lần cuối: ngày 13 tháng 12 năm 2026',
+  updated: 'Cập nhật lần cuối: ngày 17 tháng 12 năm 2026',
   toc: 'Trên trang này',
   sections: [
     {
@@ -78,7 +78,7 @@ export default {
             head: ['Công ty', 'Họ làm gì cho chúng tôi'],
             rows: [
               ['OpenAI, Anthropic', 'Mô hình AI lên kế hoạch và xây dựng ứng dụng của bạn'],
-              ['Cloudflare', 'Lưu các tệp bạn tải lên, chẳng hạn logo và ảnh bìa; vận hành biểu mẫu liên hệ và kiểm tra thư rác của biểu mẫu (Turnstile); đếm lượt xem trang trên rotexai.com mà không dùng cookie'],
+              ['Cloudflare', 'Lưu các tệp bạn tải lên, chẳng hạn logo và ảnh bìa; vận hành các máy xây dựng ứng dụng của bạn và chạy các bước mã của chúng; lưu lịch sử chạy quy trình cũ hơn 30 ngày; vận hành biểu mẫu liên hệ và kiểm tra thư rác của biểu mẫu (Turnstile); đếm lượt xem trang trên rotexai.com mà không dùng cookie'],
               ['GitHub', 'Lưu trữ trang web rotexai.com; đăng nhập cho bạn nếu bạn chọn GitHub'],
               ['Google', 'Đăng nhập cho bạn nếu bạn chọn Google; cung cấp phông chữ cho rotexai.com'],
               ['Lark', 'Gửi email của chúng tôi, chẳng hạn email xác minh và email đặt lại mật khẩu, và giữ hộp thư contact@rotexai.com'],
@@ -107,6 +107,7 @@ export default {
             'Hóa đơn và hồ sơ thanh toán: trong thời gian mà luật kế toán và luật thuế Việt Nam yêu cầu.',
             'Nhật ký máy chủ: 14 ngày.',
             'Kết nối với ứng dụng khác: khóa hoặc mã truy cập được giữ đến khi bạn gỡ kết nối; nhật ký mỗi lần gọi được giữ 7 ngày (gói Free), 30 ngày (Plus và Gold) hoặc 90 ngày (Diamond).',
+            'Lịch sử chạy quy trình của bạn (dữ liệu mỗi lần chạy nhận vào, kết quả trả về và từng bước): 7 ngày với gói Free và Lite, 30 ngày với Plus, 90 ngày với Gold và 365 ngày với Diamond. Các lần chạy cũ hơn 30 ngày được lưu trên dịch vụ lưu trữ Cloudflare R2. Khi bạn chuyển sang gói giữ ít ngày hơn, các lần chạy quá số ngày của gói đó sẽ bị xóa sau 30 ngày.',
             'Tin nhắn từ biểu mẫu liên hệ: lưu dưới dạng email trong hộp thư của chúng tôi, trong thời gian chúng tôi cần để hỗ trợ bạn.',
             'Bản sao lưu: dữ liệu đã xóa có thể còn trong các bản sao lưu cơ sở dữ liệu cho đến khi những bản sao lưu đó được thay thế.',
           ],

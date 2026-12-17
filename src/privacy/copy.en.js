@@ -10,7 +10,7 @@ export default {
   eyebrow: 'Privacy',
   heading: 'Privacy policy',
   lead: 'What personal data RotexAI collects, why, who else handles it, how long we keep it and how you control it.',
-  updated: 'Last updated: 13 December 2026',
+  updated: 'Last updated: 17 December 2026',
   toc: 'On this page',
   sections: [
     {
@@ -83,7 +83,7 @@ export default {
             head: ['Company', 'What they do for us'],
             rows: [
               ['OpenAI, Anthropic', 'AI models that plan and build your apps'],
-              ['Cloudflare', 'Stores the files you upload, such as logos and cover images; runs the contact form and its spam check (Turnstile); counts page views on rotexai.com without cookies'],
+              ['Cloudflare', 'Stores the files you upload, such as logos and cover images; runs the computers that build your apps and run their code steps; keeps your workflows’ run history older than 30 days; runs the contact form and its spam check (Turnstile); counts page views on rotexai.com without cookies'],
               ['GitHub', 'Hosts the rotexai.com website; signs you in if you choose GitHub'],
               ['Google', 'Signs you in if you choose Google; serves the fonts on rotexai.com'],
               ['Lark', 'Sends our emails, such as email verification and password reset, and holds our contact@rotexai.com mailbox'],
@@ -112,6 +112,7 @@ export default {
             'Invoices and payment records: for as long as Vietnamese accounting and tax law requires.',
             'Server logs: 14 days.',
             'Connections to other apps: the key or token is kept until you remove the connection; call logs are kept for 7 days on Free, 30 on Plus and Gold, and 90 on Diamond.',
+            'Your workflows’ run history (what each run received, what it returned and each of its steps): 7 days on Free and Lite, 30 on Plus, 90 on Gold and 365 on Diamond. Runs older than 30 days are kept in Cloudflare R2 storage. When you move to a plan that keeps fewer days, runs past its days are deleted 30 days later.',
             'Contact form messages: as emails in our mailbox, for as long as we need them to help you.',
             'Backups: deleted data can remain in database backups until those backups are replaced.',
           ],
