@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Connect your coding agent to RotexAI</title>
-  <meta name="description" content="Connect Claude Code, Codex, claude.ai or ChatGPT to RotexAI over MCP." />
+  <meta name="description" content="Connect Claude Code, Codex, claude.ai, ChatGPT, Cursor, VS Code or Gemini CLI to RotexAI over MCP with the link only." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <!-- Customers' own coding agents (docs/specs/261110-mcp-gateway.md R15 in the aos repo). Brand tokens as landing.css. -->
   <style>
@@ -31,53 +31,41 @@
   <main>
     <a class="home" href="/">RotexAI</a>
     <h1>Connect your coding agent</h1>
-    <p class="lead">Build your RotexAI projects with your own Claude Code, Codex, claude.ai or ChatGPT. Your agent works with
-      your own rights: it signs in as you, sees what you can see, and changes only what you may change.</p>
-    <p class="note">This is a preview on our staging environment. Sign in with your staging account.</p>
+    <p class="lead">Paste the link <code>https://mcp.rotexai.com/mcp</code> into your AI app, sign in to RotexAI in the
+      browser, and approve the app. Your agent works with your own rights: it signs in as you, sees what you can see, and
+      changes only what you may change. Every sign-in shows the approval page.</p>
 
     <h2>Before you start</h2>
     <ol>
-      <li>One connection serves all your projects and every tool. The URL is
-        <code>https://staging-mcp.rotexai.com/mcp</code>. If your agent loads every tool up front, as Codex does, you
-        can use <code>https://staging-mcp.rotexai.com/mcp/core</code> for the core build tools only.</li>
+      <li>One connection serves all your projects and every tool. The link is
+        <code>https://mcp.rotexai.com/mcp</code>. If your agent loads every tool up front, as Codex does, you
+        can use <code>https://mcp.rotexai.com/mcp/core</code> for the core build tools only.</li>
       <li>Ask your agent to work on a project by name. It lists your projects and switches to the one you mean, and
         remembers it until you ask for another one or leave it idle for two hours. If you have only one project, it
         starts there.</li>
       <li>Agents can only read a project until an owner or admin turns on <strong>Let coding agents make
         changes</strong> in that project's <strong>Team → Coding agents</strong> tab in the portal.</li>
+      <li>An app that cannot open a browser sign-in cannot connect, because the sign-in happens in the browser.</li>
     </ol>
-    <p class="muted">Below, replace <code>&lt;URL&gt;</code> with one of the two URLs.</p>
 
     <section aria-labelledby="claude-code">
       <h2 id="claude-code">Claude Code</h2>
-      <pre><code>claude mcp add --scope user --transport http rotexai &lt;URL&gt; --client-id rotexai-claude-code
-claude mcp login rotexai</code></pre>
-      <p>Run both in a terminal. <code>--scope user</code> makes the connection work in every folder, not only the one
-        you run it in.</p>
-      <p>Or open <code>/mcp</code> in Claude Code and choose <strong>Authenticate</strong>. Your browser opens the RotexAI
-        sign-in; approve the access and return to Claude Code.</p>
+      <pre><code>claude mcp add --transport http rotexai https://mcp.rotexai.com/mcp</code></pre>
+      <p>Run it in a terminal. The browser opens for the sign-in at first use. Or open <code>/mcp</code> in Claude Code
+        and choose <strong>Authenticate</strong>. Approve the access and return to Claude Code.</p>
     </section>
 
     <section aria-labelledby="codex">
       <h2 id="codex">Codex</h2>
-      <p>Add this to <code>~/.codex/config.toml</code>:</p>
-      <pre><code>[mcp_servers.rotexai]
-url = "&lt;URL&gt;"
-scopes = ["openid"]
-
-[mcp_servers.rotexai.oauth]
-client_id = "rotexai-codex"</code></pre>
-      <p>Then sign in:</p>
-      <pre><code>codex mcp login rotexai</code></pre>
+      <pre><code>codex mcp add rotexai --url https://mcp.rotexai.com/mcp</code></pre>
+      <p>Your browser opens for the sign-in. If it does not, run <code>codex mcp login rotexai</code>.</p>
     </section>
 
     <section aria-labelledby="claude-ai">
       <h2 id="claude-ai">claude.ai</h2>
       <ol>
         <li>Open <strong>Settings → Connectors → Add custom connector</strong>.</li>
-        <li>Paste the URL.</li>
-        <li>Under <strong>Use your own OAuth client</strong>, set the client ID to <code>rotexai-claude-ai</code> and leave
-          the secret blank.</li>
+        <li>Paste the link <code>https://mcp.rotexai.com/mcp</code>.</li>
         <li>Connect, sign in to RotexAI and approve the access.</li>
       </ol>
     </section>
@@ -85,15 +73,21 @@ client_id = "rotexai-codex"</code></pre>
     <section aria-labelledby="chatgpt">
       <h2 id="chatgpt">ChatGPT</h2>
       <ol>
-        <li>Open <strong>Plugins</strong> in the sidebar, then <strong>Add → Add custom MCP server</strong>.</li>
-        <li>Name it RotexAI, keep <strong>Server URL</strong>, paste the URL and set <strong>Authentication</strong> to
-          <strong>OAuth</strong>.</li>
-        <li>Open <strong>Advanced OAuth settings</strong> and choose <strong>User-Defined OAuth Client</strong>. Set the
-          client ID to <code>rotexai-chatgpt</code> and leave the secret blank.</li>
-        <li>Tick <strong>I understand and want to continue</strong>, click <strong>Create as a plugin</strong>, sign in to
-          RotexAI and approve the access.</li>
+        <li>Open the connector settings and add a custom MCP server.</li>
+        <li>Paste the link <code>https://mcp.rotexai.com/mcp</code> as the server URL and choose <strong>OAuth</strong>.</li>
+        <li>Connect, sign in to RotexAI and approve the access.</li>
       </ol>
     </section>
+
+    <section aria-labelledby="other">
+      <h2 id="other">Cursor, VS Code and Gemini CLI</h2>
+      <p>Add an HTTP MCP server with the link <code>https://mcp.rotexai.com/mcp</code> in the app's MCP settings. The app
+        opens the sign-in in your browser; approve the access there.</p>
+    </section>
+
+    <p class="note">If your app asks for a client ID, enter the one for your app: <code>rotexai-claude-code</code> for
+      Claude Code, <code>rotexai-codex</code> for Codex, <code>rotexai-claude-ai</code> for claude.ai or
+      <code>rotexai-chatgpt</code> for ChatGPT. Leave the secret blank. Most apps need no client ID.</p>
 
     <h2>Ending an app's access</h2>
     <p>Open <a href="https://staging-auth.rotexai.com/realms/workflows/account/#/applications">your RotexAI account</a>, <strong>Applications</strong>, and remove the app. The others stay signed in. The app's
