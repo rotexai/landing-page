@@ -9,11 +9,11 @@
 export const PLANS = [
   {
     id: 'free', name: 'Free', price: 0, line: 'Thử với tối đa 3 dự án.',
-    limits: { workflow_triggers_per_month: 300, build_hours_per_month: 1, build_hours_first_30_days: 3, steps_per_workflow: 15, run_minutes_max: 5, team_members: 5, projects: 3, storage_gb: 2, ai_requests_per_month: 100, history_retention_days: 7, public_project: false, workflows_per_project: 30, tables_per_project: 15 },
+    limits: { workflow_triggers_per_month: 300, build_hours_per_month: 2, build_hours_first_30_days: 3, steps_per_workflow: 15, run_minutes_max: 5, team_members: 5, projects: 3, storage_gb: 2, ai_requests_per_month: 100, history_retention_days: 7, public_project: false, workflows_per_project: 30, tables_per_project: 15 },
   },
   {
     id: 'lite', name: 'Lite', price: 25000, line: 'Dự án công khai đầu tiên, tối đa 10 dự án.',
-    limits: { workflow_triggers_per_month: 800, build_hours_per_month: 1.5, build_hours_first_30_days: 3, steps_per_workflow: 20, run_minutes_max: 5, team_members: 15, projects: 10, storage_gb: 5, ai_requests_per_month: 200, history_retention_days: 7, public_project: true, workflows_per_project: null, tables_per_project: null },
+    limits: { workflow_triggers_per_month: 800, build_hours_per_month: 3, build_hours_first_30_days: 3, steps_per_workflow: 20, run_minutes_max: 5, team_members: 15, projects: 10, storage_gb: 5, ai_requests_per_month: 200, history_retention_days: 7, public_project: true, workflows_per_project: null, tables_per_project: null },
   },
   {
     id: 'plus', name: 'Plus', price: 299000, popular: true, line: 'Tối đa 20 dự án, lịch sử 30 ngày.',
