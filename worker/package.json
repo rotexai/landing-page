@@ -3,6 +3,9 @@
   "private": true,
   "type": "module",
   "description": "Cloudflare Worker behind rotexai.com/contact/ (spec docs/specs/261126-contact-page.md in the aos workspace)",
+  "engines": {
+    "node": ">=26"
+  },
   "scripts": {
     "test": "vitest run",
     "dev": "wrangler dev",
