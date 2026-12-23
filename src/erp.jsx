@@ -1,4 +1,4 @@
-/* eslint-disable react-refresh/only-export-components -- a data module (JSX only for icons); it has no components to hot-reload */
+// A data module (JSX only for icons); it has no components to hot-reload.
 // ERP types and the marketplace's templates (aos docs/specs/261117-landing-airtable-style.md, A6 and A11).
 // TEMPLATES is mock data: there are no real listings yet (owner, 2026-11-17), and the marketplace page says so.
 
