@@ -2,7 +2,8 @@
 // Prices: aos codebase/data-plane/killbill/catalogs/vnd.xml (VND per month). Limits: killbill/limits/limits.yaml
 // (null = unlimited). Keys below are the yaml keys. projects is per account; team_members is seats per project with the
 // owner's included; build_hours_first_30_days is the allowance in a user's first 30 days.
-// Not shown on purpose: custom domains (not sold before they exist).
+// custom_domain (aos spec 261225-custom-domains): paid months of Plus, Gold and Diamond, not a trial. Not a limit, so
+// it stands beside `limits` and check:plans does not compare it.
 // The compute speed is shown as saved records a second: one saved record costs about one unit (aos spec 261224 D-6).
 // This is a copy: a price or limit change there must change here too. `npm run check:plans` compares every price and
 // every limit on this page with those two files and fails on any difference (CI should run it).
@@ -17,15 +18,15 @@ export const PLANS = [
     limits: { workflow_triggers_per_month: 800, build_hours_per_month: 3, build_hours_first_30_days: 3, compute_units_per_second: 5, steps_per_workflow: 20, run_minutes_max: 5, team_members: 15, projects: 10, storage_gb: 5, ai_requests_per_month: 200, history_retention_days: 7, public_project: true, workflows_per_project: null, tables_per_project: null },
   },
   {
-    id: 'plus', name: 'Plus', price: 299000, popular: true, line: 'Tối đa 20 dự án, lịch sử 30 ngày.',
+    id: 'plus', name: 'Plus', price: 299000, custom_domain: true, popular: true, line: 'Tối đa 20 dự án, lịch sử 30 ngày.',
     limits: { workflow_triggers_per_month: 5000, build_hours_per_month: 10, build_hours_first_30_days: 10, compute_units_per_second: 8, steps_per_workflow: 20, run_minutes_max: 15, team_members: 20, projects: 20, storage_gb: 10, ai_requests_per_month: 300, history_retention_days: 30, public_project: true, workflows_per_project: null, tables_per_project: null },
   },
   {
-    id: 'gold', name: 'Gold', price: 599000, line: 'Không giới hạn dự án.',
+    id: 'gold', name: 'Gold', price: 599000, custom_domain: true, line: 'Không giới hạn dự án.',
     limits: { workflow_triggers_per_month: 12000, build_hours_per_month: 30, build_hours_first_30_days: 30, compute_units_per_second: 10, steps_per_workflow: 40, run_minutes_max: 30, team_members: 50, projects: null, storage_gb: 30, ai_requests_per_month: 1000, history_retention_days: 90, public_project: true, workflows_per_project: null, tables_per_project: null },
   },
   {
-    id: 'diamond', name: 'Diamond', price: 1499000, line: 'Lưu lịch sử một năm.',
+    id: 'diamond', name: 'Diamond', price: 1499000, custom_domain: true, line: 'Lưu lịch sử một năm.',
     limits: { workflow_triggers_per_month: 30000, build_hours_per_month: 40, build_hours_first_30_days: 40, compute_units_per_second: 15, steps_per_workflow: 50, run_minutes_max: 60, team_members: null, projects: null, storage_gb: 80, ai_requests_per_month: 4000, history_retention_days: 365, public_project: true, workflows_per_project: null, tables_per_project: null },
   },
 ]

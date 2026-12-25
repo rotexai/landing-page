@@ -93,6 +93,10 @@ export default function Pricing() {
                     {PLANS.map((p) => <td key={p.id}>{r.show(p.limits)}</td>)}
                   </tr>
                 ))}
+                <tr>
+                  <th scope="row">Tên miền riêng</th>
+                  {PLANS.map((p) => <td key={p.id}>{p.custom_domain ? 'Có' : 'Không'}</td>)}
+                </tr>
               </tbody>
             </table>
           </div>
