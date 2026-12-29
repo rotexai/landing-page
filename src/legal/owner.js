@@ -2,16 +2,16 @@
 // legal gallery and the documents (Decree 248/2026 Art. 4; aos docs/specs/261216-household-debut.md). Until every field
 // is filled the pages show a marked gap and `vite build` fails (vite.config.js), so unfinished terms cannot be published.
 export const OWNER = {
-  nameVi: 'Hộ kinh doanh Công nghệ RotexAI',
-  nameEn: 'RotexAI Technology Household Business',
+  nameVi: 'Hộ kinh doanh Công nghệ RotexAI Labs',
+  nameEn: 'RotexAI Labs',
   ownerName: 'Lê Quốc Văn', // chủ hộ kinh doanh
-  certificateNo: '', // số Giấy chứng nhận đăng ký hộ kinh doanh (after 21 Dec 2026)
-  certificateDate: '', // ngày cấp, dd/mm/yyyy
-  certificateIssuerVi: '', // nơi cấp, e.g. Phòng Kinh tế xã Tân Hội
-  certificateIssuerEn: '',
-  taxCode: '',
-  addressVi: '164 thôn Tân Trung, xã Tân Hội, tỉnh Lâm Đồng, Việt Nam',
-  addressEn: '164 Tan Trung Hamlet, Tan Hoi Commune, Lam Dong Province, Vietnam',
+  certificateNo: '068204000508', // mã số hộ kinh doanh on the certificate
+  certificateDate: '28/12/2026', // ngày cấp, dd/mm/yyyy
+  certificateIssuerVi: 'Phòng Kinh tế, UBND xã Tân Hội', // nơi cấp
+  certificateIssuerEn: 'the Economic Division, People’s Committee of Tan Hoi Commune',
+  taxCode: '068204000508' /* same number as the household business code; confirm on eTax Mobile */,
+  addressVi: '164 Tân Trung, xã Tân Hội, tỉnh Lâm Đồng, Việt Nam',
+  addressEn: '164 Tan Trung, Tan Hoi Commune, Lam Dong Province, Vietnam',
   email: 'contact@rotexai.com',
 }
 export const OWNER_GAPS = Object.keys(OWNER).filter((key) => !OWNER[key])

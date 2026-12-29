@@ -11,7 +11,7 @@ export default {
   eyebrow: 'Pricing and payment',
   heading: 'Pricing and payment',
   lead: 'The price of each RotexAI plan, tax, how to pay, invoices, renewal, cancelling and refunds.',
-  updated: 'Last updated: 16 December 2026',
+  updated: 'Last updated: 29 December 2026',
   toc: 'On this page',
   sections: [
     {
@@ -50,12 +50,29 @@ export default {
         {
           ul: [
             'You pay by bank transfer with a VietQR code. SePay confirms the transfer to us.',
-            'The money goes into the household business’s bank account, in the owner’s name.',
+            'The money goes into a bank account in the household business’s name: HO KINH DOANH CONG NGHE ROTEXAI LABS.',
             'No card details pass through us. We never take money from your account by ourselves.',
             'Your plan starts when the payment is confirmed, normally within minutes.',
           ],
         },
         { p: 'If your transfer is not confirmed, write to contact@rotexai.com with the transfer reference. If needed, follow how to send a complaint at rotexai.com/legal/complaints.' },
+      ],
+    },
+    {
+      id: 'credit',
+      title: 'Prepaid credit',
+      blocks: [
+        {
+          ul: [
+            'You can top up credit by bank transfer, from 50,000 ₫ each time. 1 credit = 1 ₫. The credit you have paid for cannot go above 20,000,000 ₫.',
+            'Credit only pays for plans and extra quota in RotexAI. You cannot move it to another account.',
+            'We use credit only when you press pay. Free credit is used first.',
+            'Any bonus is shown before you pay. Free credit cannot be turned into money, and expires after 90 days unless we tell you another date.',
+            'Credit you paid for expires after 24 months. We remind you 30 days and 7 days before.',
+            'You can ask for a refund of credit you paid for that is unused and has not expired. We deduct any bonus from that top-up that you have already used, and cancel the rest of the bonus.',
+            'Extra quota lasts until the end of the current quota month. The end date is shown before you buy.',
+          ],
+        },
       ],
     },
     {
@@ -72,10 +89,10 @@ export default {
         { p: 'This section repeats the terms of service (rotexai.com/legal/terms). If anything differs, the terms of service apply.' },
         {
           ul: [
-            'Paid plans are billed by the month. Each period has an invoice, and you pay each invoice by bank transfer. A plan does not renew by taking money from you.',
+            'Paid plans are billed by the month. Each period has an invoice, and you pay each invoice by bank transfer or with credit. A plan does not renew by taking money from you.',
             'If an invoice is overdue, we remind you. If it is still unpaid after that, we may move your account to the Free plan.',
             'You can cancel at any time on the Plans page of the portal. You keep the plan until the end of the period you paid for, then your account moves to Free. Your projects stay.',
-            'You can move to a lower paid plan at any time. It applies at once, and what is left of the period you paid for becomes credit towards your next invoices.',
+            'You can move to a lower paid plan at any time. You keep your current plan until the end of the period you paid for, then the lower plan applies.',
             'We do not refund the rest of a period you have started, because you keep the plan until it ends.',
             'We refund in full any money you should not have paid: a payment made twice, more than the invoice, or for an invoice that was already paid.',
             'If we end the service, or close your account when you did nothing wrong, we refund the part of the period you have not used.',

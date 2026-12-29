@@ -11,7 +11,7 @@ export default {
   eyebrow: 'Terms',
   heading: 'Terms of service',
   lead: 'What you and RotexAI agree to when you use the service: your account, payment, your data and what each side is responsible for.',
-  updated: 'Effective from: 16 December 2026',
+  updated: 'Effective from: 29 December 2026',
   toc: 'On this page',
   sections: [
     {
@@ -63,9 +63,9 @@ export default {
         {
           ul: [
             'The plans, their prices and their limits are at rotexai.com/pricing. Prices, tax, how to pay and invoices are in rotexai.com/legal/pricing-payment. A plan covers every project in your account.',
-            'Paid plans are billed by the month, in Vietnamese dong. You pay each invoice by bank transfer (VietQR). We never take money from your account by ourselves.',
+            'Paid plans are billed by the month, in Vietnamese dong. You pay each invoice by bank transfer (VietQR) or with prepaid credit. The rules for credit are in rotexai.com/legal/pricing-payment. We never take money from your account by ourselves.',
             'A paid plan, or a move to a higher one, starts when its invoice is paid in full. Until then you keep the plan you have.',
-            'You can move to a lower paid plan at any time. It applies at once, and what is left of the period you paid for becomes credit towards your next invoices.',
+            'You can move to a lower paid plan at any time. You keep your current plan until the end of the period you paid for, then the lower plan applies.',
             'If an invoice is overdue, we remind you. If it is still unpaid after that, we may move your account to the Free plan.',
             'When you are over a limit of your plan, nothing is deleted. You cannot add more until you are back under the limit or move to a higher plan.',
             'If we raise a price, we tell you by email at least 30 days before. The new price applies from the first period that starts after that.',

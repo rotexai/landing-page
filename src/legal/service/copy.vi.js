@@ -9,7 +9,7 @@ export default {
   eyebrow: 'Điều khoản',
   heading: 'Điều khoản dịch vụ',
   lead: 'Những gì bạn và RotexAI đồng ý với nhau khi bạn dùng dịch vụ: tài khoản, thanh toán, dữ liệu của bạn và trách nhiệm của mỗi bên.',
-  updated: 'Có hiệu lực từ: ngày 16 tháng 12 năm 2026',
+  updated: 'Có hiệu lực từ: ngày 29 tháng 12 năm 2026',
   toc: 'Trên trang này',
   sections: [
     {
@@ -61,9 +61,9 @@ export default {
         {
           ul: [
             'Các gói, giá và giới hạn của từng gói có tại rotexai.com/pricing. Giá, thuế, cách thanh toán và hóa đơn nằm trong rotexai.com/legal/pricing-payment. Một gói áp dụng cho mọi dự án trong tài khoản của bạn.',
-            'Gói trả phí được tính theo tháng, bằng đồng Việt Nam. Bạn thanh toán từng hóa đơn bằng chuyển khoản ngân hàng (VietQR). Chúng tôi không bao giờ tự trừ tiền từ tài khoản ngân hàng của bạn.',
+            'Gói trả phí được tính theo tháng, bằng đồng Việt Nam. Bạn thanh toán từng hóa đơn bằng chuyển khoản ngân hàng (VietQR) hoặc bằng tín dụng đã nạp. Quy định về tín dụng nằm trong rotexai.com/legal/pricing-payment. Chúng tôi không bao giờ tự trừ tiền từ tài khoản ngân hàng của bạn.',
             'Gói trả phí, hoặc việc chuyển lên gói cao hơn, bắt đầu khi hóa đơn của gói đó được thanh toán đủ. Cho đến lúc đó, bạn vẫn dùng gói hiện tại.',
-            'Bạn có thể chuyển xuống gói trả phí thấp hơn bất cứ lúc nào. Gói mới áp dụng ngay, và phần còn lại của kỳ bạn đã trả tiền trở thành số dư trừ vào các hóa đơn sau.',
+            'Bạn có thể chuyển xuống gói trả phí thấp hơn bất cứ lúc nào. Bạn vẫn dùng gói hiện tại đến hết kỳ đã trả tiền, sau đó gói thấp hơn được áp dụng.',
             'Nếu một hóa đơn quá hạn, chúng tôi sẽ nhắc bạn. Nếu sau đó hóa đơn vẫn chưa được thanh toán, chúng tôi có thể chuyển tài khoản của bạn về gói Free.',
             'Khi bạn vượt một giới hạn của gói, không có gì bị xóa. Bạn chỉ chưa thể thêm mới cho đến khi dùng ít lại hoặc chuyển lên gói cao hơn.',
             'Nếu chúng tôi tăng giá, chúng tôi sẽ báo cho bạn qua email trước ít nhất 30 ngày. Giá mới áp dụng từ kỳ thanh toán đầu tiên bắt đầu sau thời điểm đó.',

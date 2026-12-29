@@ -11,7 +11,7 @@ export default {
   eyebrow: 'Giá và thanh toán',
   heading: 'Giá và thanh toán',
   lead: 'Giá từng gói của RotexAI, thuế, cách thanh toán, hóa đơn, gia hạn, hủy gói và hoàn tiền.',
-  updated: 'Cập nhật lần cuối: ngày 16 tháng 12 năm 2026',
+  updated: 'Cập nhật lần cuối: ngày 29 tháng 12 năm 2026',
   toc: 'Trên trang này',
   sections: [
     {
@@ -50,12 +50,29 @@ export default {
         {
           ul: [
             'Bạn thanh toán bằng chuyển khoản ngân hàng qua mã VietQR. SePay xác nhận khoản chuyển cho chúng tôi.',
-            'Tiền vào tài khoản ngân hàng của hộ kinh doanh, đứng tên chủ hộ.',
+            'Tiền vào tài khoản ngân hàng đứng tên hộ kinh doanh: HO KINH DOANH CONG NGHE ROTEXAI LABS.',
             'Thông tin thẻ không đi qua chúng tôi. Chúng tôi không bao giờ tự trừ tiền từ tài khoản của bạn.',
             'Gói của bạn bắt đầu khi khoản thanh toán được xác nhận, thường trong vài phút.',
           ],
         },
         { p: 'Nếu chuyển khoản của bạn chưa được xác nhận, hãy viết thư đến contact@rotexai.com kèm mã tham chiếu của khoản chuyển khoản. Nếu cần, hãy làm theo hướng dẫn gửi khiếu nại tại rotexai.com/legal/complaints.' },
+      ],
+    },
+    {
+      id: 'credit',
+      title: 'Tín dụng trả trước',
+      blocks: [
+        {
+          ul: [
+            'Bạn có thể nạp tín dụng bằng chuyển khoản ngân hàng, từ 50.000 ₫ mỗi lần. 1 tín dụng = 1 ₫. Tín dụng đã nạp không được vượt 20.000.000 ₫.',
+            'Tín dụng chỉ dùng để trả tiền gói và mua thêm hạn mức trong RotexAI. Bạn không thể chuyển tín dụng sang tài khoản khác.',
+            'Chúng tôi chỉ dùng tín dụng khi bạn bấm trả. Tín dụng tặng được dùng trước.',
+            'Mức tặng, nếu có, được hiển thị trước khi bạn trả tiền. Tín dụng tặng không được đổi thành tiền và hết hạn sau 90 ngày, trừ khi chúng tôi báo cho bạn một ngày khác.',
+            'Tín dụng đã nạp hết hạn sau 24 tháng. Chúng tôi nhắc bạn trước 30 ngày và trước 7 ngày.',
+            'Bạn có thể yêu cầu hoàn lại phần tín dụng đã nạp mà bạn chưa dùng và chưa hết hạn. Chúng tôi trừ phần tín dụng tặng của lần nạp đó mà bạn đã dùng, và hủy phần tặng còn lại.',
+            'Hạn mức mua thêm có hiệu lực đến hết tháng tính hạn mức hiện tại. Ngày hết hạn được hiển thị trước khi bạn mua.',
+          ],
+        },
       ],
     },
     {
@@ -72,10 +89,10 @@ export default {
         { p: 'Phần này nhắc lại điều khoản dịch vụ (rotexai.com/legal/terms). Nếu có chỗ khác nhau, điều khoản dịch vụ được áp dụng.' },
         {
           ul: [
-            'Gói trả phí được tính theo tháng. Mỗi kỳ có một hóa đơn, và bạn thanh toán từng hóa đơn bằng chuyển khoản. Gói không tự gia hạn bằng cách trừ tiền của bạn.',
+            'Gói trả phí được tính theo tháng. Mỗi kỳ có một hóa đơn, và bạn thanh toán từng hóa đơn bằng chuyển khoản hoặc bằng tín dụng. Gói không tự gia hạn bằng cách trừ tiền của bạn.',
             'Nếu một hóa đơn quá hạn, chúng tôi sẽ nhắc bạn. Nếu sau đó hóa đơn vẫn chưa được thanh toán, chúng tôi có thể chuyển tài khoản của bạn về gói Free.',
             'Bạn có thể hủy gói bất cứ lúc nào ở trang Gói trong portal. Bạn vẫn dùng gói đó đến hết kỳ đã trả tiền, sau đó tài khoản chuyển về gói Free. Các dự án của bạn vẫn còn.',
-            'Bạn có thể chuyển xuống gói trả phí thấp hơn bất cứ lúc nào. Gói mới áp dụng ngay, và phần còn lại của kỳ bạn đã trả tiền trở thành số dư trừ vào các hóa đơn sau.',
+            'Bạn có thể chuyển xuống gói trả phí thấp hơn bất cứ lúc nào. Bạn vẫn dùng gói hiện tại đến hết kỳ đã trả tiền, sau đó gói thấp hơn được áp dụng.',
             'Chúng tôi không hoàn tiền cho phần còn lại của kỳ đã bắt đầu, vì bạn vẫn được dùng gói đến hết kỳ.',
             'Chúng tôi hoàn lại toàn bộ khoản tiền bạn không phải trả: thanh toán hai lần, trả nhiều hơn hóa đơn, hoặc trả cho hóa đơn đã được thanh toán.',
             'Nếu chúng tôi ngừng dịch vụ, hoặc đóng tài khoản của bạn khi bạn không vi phạm, chúng tôi hoàn lại phần của kỳ mà bạn chưa dùng.',
