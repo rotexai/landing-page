@@ -8,7 +8,7 @@ export default {
   eyebrow: 'Quyền riêng tư',
   heading: 'Chính sách quyền riêng tư',
   lead: 'Dữ liệu cá nhân nào RotexAI thu thập, vì sao, ai khác cùng xử lý, chúng tôi giữ trong bao lâu và bạn kiểm soát thế nào.',
-  updated: 'Cập nhật lần cuối: ngày 29 tháng 12 năm 2026',
+  updated: 'Cập nhật lần cuối: ngày 30 tháng 12 năm 2026',
   toc: 'Trên trang này',
   sections: [
     {

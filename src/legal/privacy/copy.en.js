@@ -11,7 +11,7 @@ export default {
   eyebrow: 'Privacy',
   heading: 'Privacy policy',
   lead: 'What personal data RotexAI collects, why, who else handles it, how long we keep it and how you control it.',
-  updated: 'Last updated: 29 December 2026',
+  updated: 'Last updated: 30 December 2026',
   toc: 'On this page',
   sections: [
     {
