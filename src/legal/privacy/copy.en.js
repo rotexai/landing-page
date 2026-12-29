@@ -39,6 +39,7 @@ export default {
               ['Your IP address, your browser and the requests it makes', 'Whenever you use our services', 'To keep them working and secure'],
               ['The minutes when you are active in the portal, against your account: the page is in front of you and you click, type or scroll. Never what you click or type', 'When you use the portal', 'To understand how the product is used and improve it'],
               ['Page views, counted without cookies', 'When you visit rotexai.com', 'To see which pages help people'],
+              ['How many times each published app is opened in a day. We keep only the total, not who opened it.', 'When someone opens an app you have published', 'So you can see how your apps are used'],
             ],
           },
         },

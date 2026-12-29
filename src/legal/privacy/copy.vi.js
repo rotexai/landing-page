@@ -35,6 +35,7 @@ export default {
               ['Địa chỉ IP, trình duyệt của bạn và các yêu cầu mà trình duyệt đó gửi đi', 'Bất cứ khi nào bạn dùng dịch vụ của chúng tôi', 'Để giữ cho dịch vụ hoạt động ổn định và an toàn'],
               ['Những phút bạn hoạt động trong portal, gắn với tài khoản của bạn: khi trang đang mở trước mặt bạn và bạn nhấp, gõ hoặc cuộn. Không bao giờ ghi lại bạn nhấp hay gõ gì', 'Khi bạn dùng portal', 'Để hiểu sản phẩm được dùng thế nào và cải thiện nó'],
               ['Lượt xem trang, được đếm mà không dùng cookie', 'Khi bạn truy cập rotexai.com', 'Để biết những trang nào hữu ích với mọi người'],
+              ['Số lần mỗi ứng dụng đã xuất bản được mở trong ngày. Chúng tôi chỉ lưu con số tổng, không lưu ai đã mở.', 'Khi ai đó mở một ứng dụng bạn đã xuất bản', 'Để bạn biết ứng dụng của mình được dùng thế nào'],
             ],
           },
         },
