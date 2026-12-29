@@ -41,7 +41,7 @@ export const TEMPLATES = [
   { id: 'hoa-don', type: 'accounting', name: 'Hoá đơn và công nợ', line: 'Xuất hoá đơn, theo dõi công nợ và nhắc khi tới hạn.', parts: ['Hoá đơn', 'Công nợ', 'Nhắc hạn'] },
   { id: 'cham-cong', type: 'hr', name: 'Chấm công và lương', line: 'Chấm công theo ca, tính lương và phụ cấp.', parts: ['Chấm công', 'Bảng lương', 'Phụ cấp'] },
   { id: 'tuyen-dung', type: 'hr', name: 'Tuyển dụng', line: 'Hồ sơ ứng viên, lịch phỏng vấn và ngày nhận việc.', parts: ['Ứng viên', 'Phỏng vấn', 'Nhận việc'] },
-  { id: 'phong-kham', type: 'clinic', name: 'Phòng khám', line: 'Lịch hẹn, hồ sơ bệnh nhân và đơn thuốc.', parts: ['Lịch hẹn', 'Hồ sơ', 'Đơn thuốc'] },
+  { id: 'phong-kham', type: 'clinic', name: 'Phòng khám', line: 'Đặt lịch hẹn, xếp ca bác sĩ và nhắc khách trước giờ hẹn.', parts: ['Lịch hẹn', 'Ca bác sĩ', 'Nhắc hẹn'] },
   { id: 'spa', type: 'clinic', name: 'Spa và thẩm mỹ', line: 'Đặt lịch, liệu trình và thẻ thành viên.', parts: ['Đặt lịch', 'Liệu trình', 'Thẻ thành viên'] },
   { id: 'giao-hang', type: 'logistics', name: 'Giao hàng', line: 'Đơn giao, phân tài xế và tiền thu hộ.', parts: ['Đơn giao', 'Tài xế', 'Thu hộ'] },
   { id: 'cham-soc', type: 'crm', name: 'Chăm sóc khách hàng', line: 'Danh sách khách, lịch sử mua và nhắc gọi lại.', parts: ['Khách hàng', 'Lịch sử mua', 'Nhắc việc'] },
