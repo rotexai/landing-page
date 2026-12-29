@@ -3,14 +3,14 @@
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://rotexai.com/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <video:video>
-      <video:thumbnail_loc>https://rotexai.com/hero/v4/hero-poster.jpg</video:thumbnail_loc>
+      <video:thumbnail_loc>https://rotexai.com/hero/v5/hero-poster.jpg</video:thumbnail_loc>
       <video:title>RotexAI dựng phần mềm gọi món cho quán cà phê từ một câu kể</video:title>
       <video:description>Mô phỏng giao diện: chủ Quán Mộc kể cách quán bán hàng, còn RotexAI lên kế hoạch, xây dựng và vận hành ứng dụng gọi món và doanh thu của quán.</video:description>
-      <video:content_loc>https://rotexai.com/hero/v4/hero.mp4</video:content_loc>
-      <video:duration>25</video:duration>
-      <video:publication_date>2026-12-01T00:00:00+07:00</video:publication_date>
+      <video:content_loc>https://rotexai.com/hero/v5/hero.mp4</video:content_loc>
+      <video:duration>27</video:duration>
+      <video:publication_date>2026-12-29T00:00:00+07:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>

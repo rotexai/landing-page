@@ -6,36 +6,36 @@ import { Icon, Mark, Popover, SiteFooter, SiteHeader, TypeMenu } from './shared.
 
 // Landing page. Specs: aos docs/specs/261107-landing-redesign.md, restyled by 261117-landing-airtable-style.md.
 
-// The four stages of the hero video, one image each, drawn for these cards (aos video/videos/landing-hero/src/v3/cards.tsx;
-// `scripts/cards.sh v3` renders public/how/).
+// The four stages of the hero video, one image each, drawn from the film's own screens (aos
+// studio/video/videos/landing-hero/v5/demo/cards.mjs renders public/how/).
 const STEPS = [
   {
     id: 'buoc-1',
     tone: 'blue',
     title: 'Kể bằng lời thường',
     line: 'Nói như kể cho nhân viên mới, không cần biết lập trình.',
-    alt: 'Câu kể của chủ quán, các ý chính được tô sáng',
+    alt: 'Chủ quán gõ một câu kể cách quán bán hàng vào ô trò chuyện với Rox',
   },
   {
     id: 'buoc-2',
     tone: 'cyan',
     title: 'Duyệt kế hoạch dễ hiểu',
     line: 'Mỗi điều bạn kể thành một phần rõ ràng: bảng, quy trình, màn hình.',
-    alt: 'Kế hoạch của RotexAI: bảng dữ liệu, các bước ghi đơn và màn hình',
+    alt: 'Kế hoạch của Rox gồm dữ liệu, màn hình, quy trình và tự động hóa, mỗi phần kèm lời kể đã sinh ra nó',
   },
   {
     id: 'buoc-3',
     tone: 'orange',
     title: 'Xem phần mềm được dựng',
     line: 'Từng phần được dựng và kiểm tra trước khi bạn dùng.',
-    alt: 'Các phần của phần mềm gọi món đang được dựng',
+    alt: 'Rox đang xây từng phần, bên cạnh là ứng dụng gọi món dần hiện ra',
   },
   {
     id: 'buoc-4',
     tone: 'sand',
     title: 'Dùng ngay, thấy từng bước',
     line: 'Mỗi đơn đi qua từng bước bạn đọc hiểu được; sai ở đâu thấy ngay.',
-    alt: 'Đơn vừa lưu đi qua bốn bước, bước nào cũng có kết quả dễ hiểu',
+    alt: 'Đơn bàn 4 vừa lưu xong, bên cạnh là quy trình Ghi đơn với từng bước đã hoàn tất',
   },
 ]
 
@@ -118,7 +118,7 @@ function useActiveCard(ids) {
 
 // The hero files, versioned per render: GitHub Pages caches for 10 minutes and that cannot be changed, so a new render
 // gets a new folder and a visitor never mixes old and new files (aos docs/specs/261201-landing-hero-quality-seo.md D7).
-const HERO_DIR = '/hero/v4'
+const HERO_DIR = '/hero/v5'
 
 // True once the page's `load` event has fired: the video waits for it so it never competes with the poster (the LCP),
 // the fonts or the JS (spec 261201 D5).
@@ -139,8 +139,8 @@ const liteNetwork = () => {
   return !!c && (!!c.saveData || /(^|-)2g$/.test(c.effectiveType ?? ''))
 }
 
-// Muted loop of the simulated portal (aos video/videos/landing-hero/src/v3/Hero.tsx, HeroTall.tsx), rendered by
-// `npm run render:v4`: the 16:9 cut at 2400x1350, or the 4:5 cut below 1024 px. It loads after the page and only while
+// Muted loop: the demo on the portal's new screens (aos studio/video/videos/landing-hero/v5), rendered by its
+// render.mjs: the 16:9 cut at 2400x1350, or the 4:5 cut below 1024 px. It loads after the page and only while
 // in view, pauses out of view, and has a pause button under the frame (WCAG 2.2.2); reduced motion gets the poster only.
 // Specs: aos docs/specs/261126-landing-hero-v3.md D11 and 261201-landing-hero-quality-seo.md.
 function HeroVideo() {
