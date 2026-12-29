@@ -26,8 +26,9 @@
 }
 .mk-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(14, 26, 36, .12); }
 .mk-card:focus-visible { outline-offset: 4px; border-radius: 16px; }
-.mk-cover { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 9; }
-.mk-cover svg { position: absolute; right: 20px; bottom: -18px; stroke-width: 1; opacity: .9; }
+.mk-cover { display: block; overflow: hidden; aspect-ratio: 4 / 3; }
+.mk-cover svg { display: block; width: 100%; height: 100%; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.mk-card:hover .mk-cover svg { transform: scale(1.035); }
 .mk-body { display: flex; flex-direction: column; gap: 6px; flex: 1; padding: 20px 24px 24px; }
 .mk-type { font-weight: 500; }
 .mk-line { color: var(--muted); }
@@ -39,7 +40,7 @@
 .mk-empty { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 16px; padding: 40px; border: 1px dashed var(--line); border-radius: 16px; }
 .mk-empty .actions { justify-content: flex-start; margin-top: 16px; }
 
-@media (prefers-reduced-motion: reduce) { .mk-card, .mk-card:hover { transition: none; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mk-card, .mk-card:hover, .mk-cover svg, .mk-card:hover .mk-cover svg { transition: none; transform: none; } }
 @media (max-width: 1000px) { .mk-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 760px) {
   .mk-hero { padding-top: 32px; }

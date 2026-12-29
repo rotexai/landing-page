@@ -4,6 +4,7 @@ import './marketplace.css'
 import { MARKET, PORTAL, marketHref } from '../config.js'
 import { TEMPLATES, TYPES, TYPE_BY_ID } from '../erp.jsx'
 import { Icon, SiteFooter, SiteHeader } from '../shared.jsx'
+import { COVERS } from './covers.js'
 
 // rotexai.com/marketplace/ (aos docs/specs/261117-landing-airtable-style.md, A11). Filters are GET parameters:
 // ?area=<type id>&q=<search>. The <form> submits them with GET; with JS on, typing and the pills update the URL in place.
@@ -80,7 +81,7 @@ export default function Marketplace() {
               return (
                 <li key={t.id}>
                   <a href={PORTAL} className="mk-card">
-                    <span className={`mk-cover tone-${type.tone}`}><Icon size={96}>{type.icon}</Icon></span>
+                    <span className="mk-cover" aria-hidden="true" dangerouslySetInnerHTML={{ __html: COVERS[t.id] }} />
                     <span className="mk-body">
                       <span className="mk-type small">{type.name}</span>
                       <span className="title">{t.name}</span>
